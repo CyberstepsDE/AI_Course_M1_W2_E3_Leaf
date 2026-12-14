@@ -1,16 +1,36 @@
 # Little Leaf Helper
 
-Demo files for the lesson "Building a Reusable Assistant": a small assistant for Little Leaf Tea, an invented online tea shop. Claude reads these files when you open this folder in the Code tab of the Claude app.
+An example assistant for the lesson "Building a Reusable Assistant": it drafts replies to customer emails for Little Leaf Tea, an invented online tea shop. Download it, open the folder in the Code tab of the Claude app, and the assistant is ready: Claude reads its rules and files at the start of every chat.
 
 ## What Is in This Folder
 
-- `CLAUDE.md`: the assistant's role, rules and pointers to the other files.
-- `facts/`: the shop's facts (returns, shipping, teas).
-- `style/how-we-write.md`: how replies should sound.
-- `.claude/skills/draft-reply/SKILL.md`: the skill you start with `/draft-reply`.
-- `assistant-changelog.md`: one entry for each change to the assistant.
+- `CLAUDE.md`: one line, `@AGENTS.md`. Claude Code reads `CLAUDE.md`; this line makes it load `AGENTS.md`.
+- `AGENTS.md`: the assistant's job, its rules (Always, Ask First, Never), which file to read for which task, and where it saves what.
+- `facts/`: the shop's facts (about the shop, returns, shipping, teas).
+- `style/how-we-write.md`: how replies sound.
+- `CHANGELOG.md`: one line for every change to the assistant: when, what and why.
+- `.claude/skills/`: four skills, each started with a slash:
+  - `/draft-reply`: writes a draft reply to a customer email and saves it.
+  - `/improve`: fixes the assistant after a bad answer, one change at a time, and saves the lesson.
+  - `/decision`: saves a decision and its reason.
+  - `/grill-me`: asks you questions, one at a time, until an idea is clear.
+- `.ai/`: the assistant's memory:
+  - `lessons.md` and `lessons/`: what it learned from mistakes, loaded at every start;
+  - `decisions/`: why it works the way it does;
+  - `tests/`: test questions with checks, and a table for the results;
+  - `drafts/`: the drafts it wrote.
 
-The `.claude` folder is hidden by default. In File Explorer on Windows, turn on View, Show, Hidden items. In Finder on a Mac, press Cmd+Shift+. (period).
+The `.claude` and `.ai` folders are hidden by default. In File Explorer on Windows, turn on View, Show, Hidden items. In Finder on a Mac, press Cmd+Shift+. (period).
+
+## How the Assistant Remembers
+
+A new chat starts with an empty memory. What the assistant knows next time is only what is written in the files:
+
+| Something happened | The skill writes | Next chat |
+| --- | --- | --- |
+| You corrected a draft | a lesson in `.ai/lessons/` and a line in `.ai/lessons.md` | loads the lesson at the start |
+| You decided something | a decision in `.ai/decisions/` | reads it before the rule changes |
+| A file changed | a line in `CHANGELOG.md` | shows what changed and why |
 
 ## Step 1: Install Git
 
@@ -71,7 +91,7 @@ cd AI_Course_M1_W2_E3_Leaf
 dir -Force
 ```
 
-You should see `CLAUDE.md`, `facts`, `style`, `.claude` and the other files.
+You should see `AGENTS.md`, `CLAUDE.md`, `facts`, `style`, `.ai`, `.claude` and the other files.
 
 ### Mac (Terminal)
 
@@ -94,14 +114,15 @@ cd AI_Course_M1_W2_E3_Leaf
 ls -a
 ```
 
-You should see `CLAUDE.md`, `facts`, `style`, `.claude` and the other files.
+You should see `AGENTS.md`, `CLAUDE.md`, `facts`, `style`, `.ai`, `.claude` and the other files.
 
 ## Step 3: Open It in Claude
 
 1. In the Claude app, open the Code tab.
 2. Choose the folder `AI_Course_M1_W2_E3_Leaf` in your Documents folder.
 3. Choose Manual mode (Claude asks before it changes a file) and start a new chat.
-4. Ask: `Which files have you read, and what are my rules?` The answer should name the shop files and the rules.
+4. Ask: `Which files have you read, and what are your rules?` The answer should name the shop files and the rules from `AGENTS.md`.
+5. Try the main skill: type `/draft-reply` followed by a customer email, for example the first test in `.ai/tests/test-questions.md`.
 
 ## Getting Updates Later
 
