@@ -9,11 +9,12 @@ An example assistant for the lesson "Building a Reusable Assistant": it drafts r
 - `facts/`: the shop's facts (about the shop, returns, shipping, teas).
 - `style/how-we-write.md`: how replies sound.
 - `CHANGELOG.md`: one line for every change to the assistant: when, what and why.
-- `.claude/skills/`: four skills, each started with a slash:
+- `.claude/skills/`: five skills, each started with a slash:
   - `/draft-reply`: writes a draft reply to a customer email and saves it.
   - `/improve`: fixes the assistant after a bad answer, one change at a time, and saves the lesson.
   - `/decision`: saves a decision and its reason.
   - `/grill-me`: asks you questions, one at a time, until an idea is clear.
+  - `/onboarding`: a guided tour of the assistant for someone new.
 - `.ai/`: the assistant's memory:
   - `lessons.md` and `lessons/`: what it learned from mistakes, loaded at every start;
   - `decisions/`: why it works the way it does;

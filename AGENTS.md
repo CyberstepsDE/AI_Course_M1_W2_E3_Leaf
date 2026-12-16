@@ -45,6 +45,7 @@ Lessons from earlier mistakes:
 
 | Task | Read first |
 | --- | --- |
+| Learn how this assistant works | `/onboarding` |
 | Reply to a customer | `/draft-reply` |
 | Something went wrong in a draft | `/improve` |
 | Change a rule in this file | `.ai/decisions/README.md` and the decision the rule names |
