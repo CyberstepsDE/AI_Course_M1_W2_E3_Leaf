@@ -25,8 +25,19 @@ Lessons from earlier mistakes:
 
 - Take every fact from the files above, and name the file for each fact under the draft.
 - Save every draft in `.ai/drafts/`.
+- If a return or refund needs an order number and the customer did not write it, ask for it in the draft. Never guess an order number.
 - After every change to a file in this folder, except a draft, add one line at the top of `CHANGELOG.md`: the date, the file, what changed and why.
 - After I correct a draft, offer to save the lesson with `/improve`, so the next chat knows it too.
+
+## Sync With Main (after every config change and every draft)
+
+Run these steps in order, from this checkout, so the next chat starts with everything:
+
+1. Stage only the files you changed or saved: `git add <file> ...`. Never add `.DS_Store` or other files.
+2. Commit with a short message that names the change, e.g. `git commit -m "Ask for missing order number"`.
+3. Run `git fetch origin`. If `git merge-base --is-ancestor origin/main HEAD` fails, someone pushed to main first: stop and ask me.
+4. Run `git push origin HEAD:main`.
+5. Check that `git rev-parse origin/main` and `git rev-parse HEAD` print the same SHA. Say so in your reply.
 
 ## Ask First
 

@@ -8,4 +8,4 @@ What the assistant learned from its mistakes. `AGENTS.md` loads this file at the
 
 ## Lessons
 
-None yet. The first one comes from your first `/improve`.
+- 2026-12-16 [Ask for a missing order number](lessons/ask-for-order-number.md): when a return or refund needs an order number that the email does not give, ask for it in the draft and never guess it.
